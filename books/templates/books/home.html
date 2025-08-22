@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Our Bookstore!</h1>
+        <p class="col-md-8 fs-4">Explore a world of books, read reviews, and share your own opinions. We have something for every reader!</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'book_list' %}" role="button">Browse Books</a>
+    </div>
+</div>
+{% endblock %}

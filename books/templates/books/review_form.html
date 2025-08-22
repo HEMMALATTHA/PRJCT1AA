@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Review{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h1 class="text-center mb-4">{% if form.instance.pk %}Edit Review{% else %}Add Review{% endif %}</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid gap-2 d-md-block mt-3">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <a href="{% url 'book_detail' form.instance.book.pk %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
